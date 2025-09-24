@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titik Kumpul Sportstation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header-bar">
+  <h1>Titik Kumpul Sportstation</h1>
+  <a href="login.html" class="login-btn">Login Admin</a>
+</header>
+
+<main>
+  <div class="welcome">
+    <h2>Selamat Datang di Pusat Reservasi Lapangan</h2>
+    <p>Mini Soccer & Badminton</p>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-soccer" onclick="showSection('mini')">Lihat Reservasi Mini Soccer</button>
+    <button class="btn-badminton" onclick="showSection('badminton')">Lihat Reservasi Badminton</button>
+  </div>
+
+  <!-- Mini Soccer -->
+  <section id="mini" class="section">
+    <h2>Jadwal Reservasi Mini Soccer</h2>
+    <table id="miniTable">
+      <thead>
+        <tr><th>Jam</th><th>Nama Penyewa</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Badminton -->
+  <section id="badminton" class="section">
+    <h2>Jadwal Reservasi Badminton</h2>
+    <table id="badmintonTable">
+      <thead>
+        <tr>
+          <th>Jam</th>
+          <th>Lapangan 1</th>
+          <th>Lapangan 2</th>
+          <th>Lapangan 3</th>
+          <th>Lapangan 4</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+// ====== Data Dummy ======
+const times = [
+ "08:00 - 09:00","09:00 - 10:00","10:00 - 11:00","11:00 - 12:00",
+ "12:00 - 13:00","13:00 - 14:00","14:00 - 15:00","15:00 - 16:00",
+ "16:00 - 17:00","17:00 - 18:00","18:00 - 19:00","19:00 - 20:00",
+ "20:00 - 21:00","21:00 - 22:00","22:00 - 23:00","23:00 - 00:00"
+];
+const miniBookings = {
+  "10:00 - 11:00":"Andi",
+  "16:00 - 17:00":"Rina",
+  "20:00 - 21:00":"Budi"
+};
+const badmintonBookings = {
+  "09:00 - 10:00":["Dewi","","",""],
+  "15:00 - 16:00":["","Ari","Citra",""],
+  "19:00 - 20:00":["","","","Kevin"]
+};
+
+// ===== Render Mini Soccer =====
+const miniBody = document.querySelector("#miniTable tbody");
+times.forEach(t=>{
+  const name = miniBookings[t] || "";
+  miniBody.insertAdjacentHTML("beforeend",
+    `<tr><td>${t}</td><td class="${name?'booked':'empty'}">${name||'Kosong'}</td></tr>`);
+});
+
+// ===== Render Badminton =====
+const badBody = document.querySelector("#badmintonTable tbody");
+times.forEach(t=>{
+  const row = badmintonBookings[t] || ["","","",""];
+  const cols = row.map(n=>`<td class="${n?'booked':'empty'}">${n||'Kosong'}</td>`).join("");
+  badBody.insertAdjacentHTML("beforeend", `<tr><td>${t}</td>${cols}</tr>`);
+});
+
+// ===== Show / Hide =====
+function showSection(id){
+  document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+</script>
+
+</body>
+</html>

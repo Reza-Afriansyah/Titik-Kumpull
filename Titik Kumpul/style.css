@@ -1,0 +1,190 @@
+/* ===== Global ===== */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #fff;
+    background: url("images/1.JPG") center/cover fixed no-repeat;
+    min-height: 100vh;
+}
+main {
+    padding: 40px 20px;
+    text-align: center;
+}
+h2, p {margin:0;}
+
+/* ===== Header ===== */
+.header-bar {
+    background: #2b6cb0;   /* Biru solid */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header-bar h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #fff;
+}
+.login-btn {
+    background: #fff;
+    color: #2b6cb0;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background .3s;
+}
+.login-btn:hover {
+    background: #e2e8f0;
+}
+
+/* ===== Welcome Text ===== */
+.welcome {
+    margin: 30px 0;
+    background: rgba(0,0,0,0.4);
+    display: inline-block;
+    padding: 20px 40px;
+    border-radius: 12px;
+}
+.welcome h2 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+/* ===== Buttons ===== */
+.buttons {
+    margin-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.buttons button {
+    width: 260px;
+    height: 120px;
+    border: none;
+    border-radius: 15px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    transition: transform .3s;
+}
+.buttons button:hover {
+    transform: scale(1.05);
+}
+.btn-soccer {
+    background: url("images/3.JPG") center/cover no-repeat;
+}
+.btn-badminton {
+    background: url("images/2.JPG") center/cover no-repeat;
+}
+
+/* ===== Tables ===== */
+.section {
+    display: none;
+    max-width: 1000px;
+    margin: 0 auto 50px;
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 12px;
+}
+.section h2 {
+    margin-bottom: 20px;
+    color: #fff;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+th, td {
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 10px;
+    text-align: center;
+    color: #fff;
+}
+th {
+    background: rgba(43,108,176,0.9);
+}
+.booked {
+    background: rgba(56,161,105,0.9);
+    font-weight: bold;
+}
+.empty {
+    background: rgba(255,255,255,0.2);
+}
+
+/* ===== Background for all pages ===== */
+.bg-main {
+    background: url("images/1.JPG") center/cover fixed no-repeat;
+    min-height: 100vh;
+}
+
+/* ===== Login Form ===== */
+.login-form {
+    max-width: 350px;
+    margin: 80px auto;
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+.login-form h2 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+.login-form input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.login-form button {
+    background: #2b6cb0;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background .3s;
+}
+.login-form button:hover {
+    background: #1e4f86;
+}
+.error-msg {
+    color: #f56565;
+    margin-top: 10px;
+}
+
+.show-pass {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+  color: #fff;
+  font-size: 14px;
+}
+
+.show-pass input[type="checkbox"] {
+  margin-right: 6px;
+}
+
+
+.status-success {
+  color: #0f0;            /* hijau */
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.status-error {
+  color: #f33;            /* merah */
+  font-weight: bold;
+  margin-top: 8px;
+}

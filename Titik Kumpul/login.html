@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Admin - Titik Kumpul</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-main">
+
+<header class="header-bar">
+  <h1>Login Admin</h1>
+</header>
+
+<main>
+  <form class="login-form" onsubmit="return doLogin(event)">
+    <h2>Masuk ke Dashboard</h2>
+
+    <!-- Input Username -->
+    <input type="text" id="username" placeholder="Username" required>
+
+    <!-- Input Password -->
+    <input type="password" id="password" placeholder="Password" required>
+
+    <!-- Checkbox Show Password -->
+    <label class="show-pass">
+      <input type="checkbox" id="showPass"> Tampilkan Password
+    </label>
+
+    <button type="submit">Login</button>
+    <p id="errorMsg" class="error-msg"></p>
+  </form>
+</main>
+
+<script>
+  // Fitur Show Password
+  const passInput = document.getElementById('password');
+  document.getElementById('showPass').addEventListener('change', function() {
+    passInput.type = this.checked ? 'text' : 'password';
+  });
+
+  // Fungsi Login
+  function doLogin(e){
+    e.preventDefault();
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+
+    // Validasi sederhana
+    if(user === "admin" && pass === "admin"){
+        // Jika benar, arahkan ke admin.html
+        window.location.href = "admin.html";
+    } else {
+        document.getElementById('errorMsg').textContent =
+            "Username atau password salah.";
+    }
+  }
+</script>
+
+</body>
+</html>

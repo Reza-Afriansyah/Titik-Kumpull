@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Titik Kumpul</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { font-family: Arial, sans-serif; }
+  .header-bar {
+    background: #333; color: #fff; padding: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .login-btn { color: #fff; text-decoration: none; }
+  .buttons { margin: 20px; }
+  .buttons button { margin-right: 10px; padding: 10px 15px; cursor: pointer; }
+  .section { display: none; margin: 20px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+  table, th, td { border: 1px solid #444; }
+  th, td { padding: 8px; text-align: center; }
+</style>
+</head>
+<body class="bg-main">
+
+<header class="header-bar">
+  <h1>Dashboard Admin</h1>
+  <a href="index.html" class="login-btn">Keluar</a>
+</header>
+
+<main>
+  <div class="buttons">
+    <button class="btn-soccer" onclick="showSection('mini')">Kelola Reservasi Mini Soccer</button>
+    <button class="btn-badminton" onclick="showSection('badminton')">Kelola Reservasi Badminton</button>
+  </div>
+
+  <!-- Mini Soccer Editable Table -->
+  <section id="mini" class="section">
+    <h2>Kelola Jadwal Mini Soccer</h2>
+    <table id="miniTable">
+      <thead><tr><th>Jam</th><th>Nama Penyewa</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Badminton Editable Table -->
+  <section id="badminton" class="section">
+    <h2>Kelola Jadwal Badminton</h2>
+    <table id="badmintonTable">
+      <thead>
+        <tr>
+          <th>Jam</th>
+          <th>Lapangan 1</th>
+          <th>Lapangan 2</th>
+          <th>Lapangan 3</th>
+          <th>Lapangan 4</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+// Ganti dengan URL Web App kamu
+const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwd1VNdZKy0_UnqUN3zl3uEhqMx4ztGg-_d_a-1NKwatMg4qYJAYlz2noR9L4du--iJiA/exec";
+
+const times = [
+ "08:00 - 09:00","09:00 - 10:00","10:00 - 11:00","11:00 - 12:00",
+ "12:00 - 13:00","13:00 - 14:00","14:00 - 15:00","15:00 - 16:00",
+ "16:00 - 17:00","17:00 - 18:00","18:00 - 19:00","19:00 - 20:00",
+ "20:00 - 21:00","21:00 - 22:00","22:00 - 23:00","23:00 - 00:00"
+];
+
+// Penyimpanan data sementara di browser
+const miniBookings = {};
+const badmintonBookings = {};
+
+// Render tabel saat halaman dimuat
+function renderTables(){
+  const miniBody = document.querySelector("#miniTable tbody");
+  miniBody.innerHTML = "";
+  times.forEach(t=>{
+    const name = miniBookings[t] || "";
+    miniBody.insertAdjacentHTML("beforeend",
+      `<tr><td>${t}</td><td contenteditable="true" 
+        onblur="updateMini('${t}', this.textContent)">${name}</td></tr>`);
+  });
+
+  const badBody = document.querySelector("#badmintonTable tbody");
+  badBody.innerHTML = "";
+  times.forEach(t=>{
+    const row = badmintonBookings[t] || ["","","",""];
+    const cols = row.map((n,i)=>
+      `<td contenteditable="true" onblur="updateBad('${t}',${i},this.textContent)">${n}</td>`
+    ).join("");
+    badBody.insertAdjacentHTML("beforeend", `<tr><td>${t}</td>${cols}</tr>`);
+  });
+}
+
+// Kirim data Mini Soccer ke Spreadsheet
+function updateMini(time, value){
+  miniBookings[time] = value.trim();
+  console.log("Mini Soccer Updated:", miniBookings);
+
+  fetch(WEBAPP_URL, {
+    method: "POST",
+    body: JSON.stringify({ time: time, name: value }),
+    headers: { "Content-Type": "application/json" }
+  })
+  .then(async res => {
+    let text = await res.text();
+    console.log("Response Raw:", text);
+    return JSON.parse(text);
+  })
+  .then(data => console.log("Saved to Sheet:", data))
+  .catch(err => console.error("Fetch Error:", err));
+}
+
+// Update Badminton (sementara lokal)
+function updateBad(time, idx, value){
+  if(!badmintonBookings[time]) badmintonBookings[time] = ["","","",""];
+  badmintonBookings[time][idx] = value.trim();
+  console.log("Badminton Updated:", badmintonBookings);
+}
+
+// Show/hide section
+function showSection(id){
+  document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+
+// Saat load pertama tampil Mini Soccer
+window.onload = function(){
+  renderTables();
+  showSection("mini");
+};
+</script>
+
+</body>
+</html>
